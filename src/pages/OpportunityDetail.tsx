@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { MapPin, Clock, Calendar, ArrowLeft } from 'lucide-react';
 import { getOpportunityBySlug } from '../data/opportunities';
 import { PageHeader } from '../components/PageHeader';
@@ -11,8 +10,6 @@ import { PrimaryButton, SecondaryButton } from '../components/Button';
 const OpportunityDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const [showApplicationForm, setShowApplicationForm] = useState(false);
-
   const opportunity = slug ? getOpportunityBySlug(slug) : null;
 
   if (!opportunity) {
@@ -196,7 +193,7 @@ const OpportunityDetail: React.FC = () => {
                 <p className="text-sm text-secondary-700 mb-4">
                   Join our community of passionate volunteers and start making a difference today!
                 </p>
-                <PrimaryButton fullWidth onClick={() => setShowApplicationForm(true)}>
+                <PrimaryButton fullWidth onClick={() => navigate('/contact')}>
                   Apply to Volunteer
                 </PrimaryButton>
               </Card>
@@ -213,36 +210,6 @@ const OpportunityDetail: React.FC = () => {
             </div>
           </div>
         </div>
-
-        {/* Application Form Modal - Simple placeholder */}
-        {showApplicationForm && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="bg-white rounded-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-            >
-              <h2 className="text-2xl font-bold text-secondary mb-4">Apply for {opportunity.title}</h2>
-              <p className="text-secondary-700 mb-6">
-                Fill out this form and our team will get back to you within 5-7 days.
-              </p>
-              
-              {/* TODO: Add full application form here */}
-              <p className="text-center text-secondary-500 py-8">
-                Application form coming soon...
-              </p>
-
-              <div className="flex gap-4">
-                <SecondaryButton fullWidth onClick={() => setShowApplicationForm(false)}>
-                  Close
-                </SecondaryButton>
-                <PrimaryButton fullWidth>
-                  Submit Application
-                </PrimaryButton>
-              </div>
-            </motion.div>
-          </div>
-        )}
       </div>
     </div>
   );
