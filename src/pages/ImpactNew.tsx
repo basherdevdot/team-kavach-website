@@ -73,6 +73,18 @@ export default function Impact() {
       author: "Mr. Manjunath BN",
       role: "Principal, Adhyayana PU College, Bangalore",
       image: ""
+    },
+    {
+      quote: "Team Kavach volunteers visited our school and distributed notebooks, stationery, and other learning materials to our students. The smiles on the children's faces said it all. What Team Kavach is doing is truly meaningful and inspiring. You have done a wonderful job. May God bless you all abundantly.",
+      author: "Vasantha G",
+      role: "Senior Teacher, Nammura Shaale Government Higher Primary School, Kalena Agrahara, Bangalore",
+      image: ""
+    },
+    {
+      quote: "Team Kavach organizes an annual winter blanket distribution drive and has consistently partnered with Inner Wheel Club of Vijayanagar to amplify the reach and impact of this initiative. Their energy, commitment, and sincere desire to serve society are truly commendable. We look forward to many more meaningful collaborations with Team Kavach in the future.",
+      author: "Namratha Rajeev",
+      role: "Inner Wheel Club of Vijayanagar",
+      image: ""
     }
   ];
 
@@ -169,25 +181,18 @@ export default function Impact() {
                   <CardContent className="p-8">
                     {/* Testimonial Photo */}
                     <div className="flex items-center gap-4 mb-6">
-                      <div className="w-16 h-16 rounded-full overflow-hidden bg-gray-200 flex-shrink-0">
-                        <img 
-                          src={testimonial.image} 
-                          alt={testimonial.author}
-                          className="w-full h-full object-cover"
-                          onError={(e) => {
-                            // Fallback to initials if image not found
-                            const target = e.currentTarget;
-                            target.style.display = 'none';
-                            const fallback = target.nextElementSibling as HTMLElement;
-                            if (fallback) fallback.style.display = 'flex';
-                          }}
-                        />
-                        <div 
-                          className="hidden w-full h-full bg-primary items-center justify-center text-white text-xl font-black"
-                          style={{ display: 'none' }}
-                        >
-                          {testimonial.author.charAt(0)}
-                        </div>
+                      <div className="w-16 h-16 rounded-full overflow-hidden flex-shrink-0">
+                        {testimonial.image ? (
+                          <img 
+                            src={testimonial.image} 
+                            alt={testimonial.author}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-primary flex items-center justify-center text-white text-xl font-black">
+                            {testimonial.author.charAt(0)}
+                          </div>
+                        )}
                       </div>
                       <div>
                         <div className="font-black text-foreground">{testimonial.author}</div>

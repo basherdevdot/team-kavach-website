@@ -188,8 +188,8 @@ export default function GetInvolved() {
                       ))}
                     </div>
 
-                    <Button className="w-full font-bold" size="lg">
-                      Apply Now
+                    <Button asChild className="w-full font-bold" size="lg">
+                      <Link to="/contact">Apply Now</Link>
                     </Button>
                   </CardContent>
                 </Card>

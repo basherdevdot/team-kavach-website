@@ -36,12 +36,18 @@ const Contact: React.FC = () => {
     email: '',
     phone: '',
     topic: '',
+    volunteerRole: '',
     message: '',
   });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value,
+      ...(name === 'topic' && value !== 'Volunteering' ? { volunteerRole: '' } : {}),
+    }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -61,7 +67,7 @@ const Contact: React.FC = () => {
       const data = await res.json();
       if (data.success) {
         setStatus('success');
-        setFormData({ name: '', email: '', phone: '', topic: '', message: '' });
+        setFormData({ name: '', email: '', phone: '', topic: '', volunteerRole: '', message: '' });
       } else {
         setStatus('error');
       }
@@ -190,6 +196,43 @@ const Contact: React.FC = () => {
                         <option>Other</option>
                       </select>
                     </div>
+                    {formData.topic === 'Volunteering' && (
+                      <div className="bg-primary/5 border border-primary/20 rounded-xl p-5">
+                        <label className="block text-sm font-semibold text-foreground mb-3">
+                          How would you like to contribute? <span className="text-primary">*</span>
+                        </label>
+                        <div className="space-y-3">
+                          {[
+                            { value: 'Volunteer on Ground', label: 'Volunteer on Ground', desc: 'Join events, distributions, and drives directly' },
+                            { value: 'Content Creation', label: 'Content Creation', desc: 'Photography, videography, social media & design' },
+                            { value: 'Event Organizer', label: 'Event Organizer', desc: 'Help plan, coordinate, and manage events' },
+                          ].map((option) => (
+                            <label
+                              key={option.value}
+                              className={`flex items-start gap-3 p-3 rounded-lg border-2 cursor-pointer transition-all ${
+                                formData.volunteerRole === option.value
+                                  ? 'border-primary bg-white'
+                                  : 'border-transparent bg-white/60 hover:border-primary/40'
+                              }`}
+                            >
+                              <input
+                                type="radio"
+                                name="volunteerRole"
+                                value={option.value}
+                                checked={formData.volunteerRole === option.value}
+                                onChange={handleChange}
+                                className="mt-0.5 accent-[#DB143C]"
+                                required={formData.topic === 'Volunteering'}
+                              />
+                              <div>
+                                <div className="text-sm font-semibold text-foreground">{option.label}</div>
+                                <div className="text-xs text-muted-foreground">{option.desc}</div>
+                              </div>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                     <div>
                       <label className="block text-sm font-semibold text-foreground mb-2">Message <span className="text-primary">*</span></label>
                       <textarea 
