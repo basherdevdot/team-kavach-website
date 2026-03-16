@@ -200,7 +200,37 @@
         {
           "id": 2,
           "url": "/images/gallery/rural-govt-school/rural-govt-school-2.webp",
-          "caption": "Volunteers painting school walls"
+          "caption": "Students and team members together"
+        },
+        {
+          "id": 3,
+          "url": "/images/gallery/rural-govt-school/rural-govt-school-3.webp",
+          "caption": "Teaching and learning together"
+        },
+        {
+          "id": 4,
+          "url": "/images/gallery/rural-govt-school/rural-govt-school-4.webp",
+          "caption": "Group activities with students"
+        },
+        {
+          "id": 5,
+          "url": "/images/gallery/rural-govt-school/rural-govt-school-5.webp",
+          "caption": "Team engaging with school children"
+        },
+        {
+          "id": 6,
+          "url": "/images/gallery/rural-govt-school/rural-govt-school-6.webp",
+          "caption": "Educational activities at rural school"
+        },
+        {
+          "id": 7,
+          "url": "/images/gallery/rural-govt-school/rural-govt-school-7.webp",
+          "caption": "Students participating in programs"
+        },
+        {
+          "id": 8,
+          "url": "/images/gallery/rural-govt-school/rural-govt-school-8.webp",
+          "caption": "Making a difference in rural education"
         }
       ]
     },
@@ -240,6 +270,16 @@
           "id": 6,
           "url": "/images/gallery/rural-exam-kit/rural-exam-kit-6.webp",
           "caption": "Empowering students through education"
+        },
+        {
+          "id": 7,
+          "url": "/images/gallery/rural-exam-kit/rural-exam-kit-7.webp",
+          "caption": "Students in assembly"
+        },
+        {
+          "id": 8,
+          "url": "/images/gallery/rural-exam-kit/rural-exam-kit-8.webp",
+          "caption": "Students receiving books and stationery"
         }
       ]
     },
